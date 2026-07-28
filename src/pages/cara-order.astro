@@ -1,0 +1,254 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const orderSteps = [
+  {
+    number: "1",
+    title: "PESAN SECARA LANGSUNG",
+    desc: "Pesan dengan datang secara langsung dan sebutkan menu pilihan Anda.",
+    icon: "💬"
+  },
+  {
+    number: "2",
+    title: "PESAN SECARA ONLINE",
+    desc: "Melalui aplikasi Shopeefood, Grabfood, dan Gofood favorit Anda.",
+    icon: "📱"
+  },
+  {
+    number: "3",
+    title: "PESAN DENGAN BARCODE",
+    desc: "Pesan melalui barcode yang tertera pada meja dine in anda di pilona",
+    icon: "🔲"
+  }
+];
+
+// Data link tombol aplikasi + path logo gambar
+const appButtons = [
+  {
+    name: "GrabFood",
+    colorClass: "btn-grab",
+    url: "https://food.grab.com/id/en/restaurant/pilona-coffee-citra-raya-delivery/6-C3EBR6XUUFUBRX?sourceID=20260508_172156_db4c4a0ab61f464aa15148b31ac2e13e_MEXMPS",
+    logoImg: "/grab.png"
+  },
+  {
+    name: "GoFood",
+    colorClass: "btn-gofood",
+    url: "https://gofood.co.id/jakarta/restaurant/pilona-coffee-citra-raya-deb1e884-3458-4dbc-8426-0d62db48b2ec",
+    logoImg: "/gofood.png"
+  },
+  {
+    name: "ShopeeFood",
+    colorClass: "btn-shopee",
+    url: "https://shopee.co.id",
+    logoImg: "/shopee.png"
+  }
+];
+---
+
+<MainLayout title="How to Order - Pilona Coffee">
+  <section class="order-section">
+    <div class="order-container">
+      
+      <!-- Judul Header -->
+      <div class="order-header">
+        <p class="section-subtitle">HOW TO ORDER</p>
+        <h1 class="section-title">Order Mudah hanya dengan 3 Cara</h1>
+        <p class="section-desc">Pesan menu kami hanya dalam 3 cara praktis</p>
+      </div>
+
+      <!-- Grid 3 Kartu Utama -->
+      <div class="order-grid">
+        {orderSteps.map((step) => (
+          <div class="order-card">
+            <span class="step-number">{step.number}</span>
+            <div class="card-icon">{step.icon}</div>
+            <h3 class="card-title">{step.title}</h3>
+            <p class="card-desc">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- 3 Tombol Aplikasi Online Delivery -->
+      <div class="app-buttons-container">
+        {appButtons.map((app) => (
+          <a href={app.url} target="_blank" rel="noopener noreferrer" class={`app-btn ${app.colorClass}`}>
+            <img src={app.logoImg} alt={app.name} class="app-logo-img" />
+            <span class="app-name">{app.name}</span>
+          </a>
+        ))}
+      </div>
+
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .order-section {
+    background-color: #b3a48e;
+    padding: 80px 24px 100px;
+    min-height: calc(100vh - 200px);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+  }
+
+  .order-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .order-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-subtitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #0d0d0d;
+    margin: 0 0 16px 0;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: #3a3a3a;
+    margin: 0;
+  }
+
+  .order-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+
+  .order-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 40px 28px 36px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s ease;
+  }
+
+  .order-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .step-number {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #e5e5e5;
+    line-height: 1;
+    font-style: italic;
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+    margin-top: 10px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #000000;
+    margin: 0 0 14px 0;
+    letter-spacing: 0.5px;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: #555555;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* TOMBOL APP & LOGO IMG */
+  .app-buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .app-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-width: 160px;
+  }
+
+  .app-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Style khusus logo gambar di dalam tombol */
+  .app-logo-img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .btn-grab {
+    background-color: #00b14f;
+  }
+
+  .btn-gofood {
+    background-color: #ed2736;
+  }
+
+  .btn-shopee {
+    background-color: #ee4d2d;
+  }
+
+  @media (max-width: 900px) {
+    .order-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .section-title {
+      font-size: 2.2rem;
+    }
+    .app-buttons-container {
+      flex-direction: column;
+      width: 100%;
+    }
+    .app-btn {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+</style>

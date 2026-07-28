@@ -1,0 +1,161 @@
+---
+import '../styles/global.css';
+
+const { title = "Pilona Coffee" } = Astro.props;
+---
+
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>{title}</title>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo-link">
+                <img src="/logopilona5.png" alt="Pilona Coffee" class="nav-logo-img" />
+            </a>
+            
+            <nav class="nav-links">
+                <a href="/tentang">About</a>
+                <a href="/produk">Menu</a>
+                <a href="/gallery">Gallery</a>
+                <a href="/cara-order">How to Order</a>
+                <a href="/faq">FAQ</a>
+                <a href="/kontak">Contact</a>
+            </nav>
+
+            <a href="/produk" class="btn-order">Order Now</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <slot />
+    </main>
+
+    <!-- FOOTER LENGKAP -->
+    <footer class="footer">
+        <div class="footer-container">
+            <h2 class="footer-brand">Pilona Coffee</h2>
+            <p class="footer-tagline">Fresh brew, good vibes, and a place to belong.</p>
+            <p class="footer-copyright">
+                © 2026 Pilona Coffee. Dibuat dengan sepenuh hati oleh Ana Nova Widuri & 24110310093
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
+
+<style>
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .navbar {
+    background-color: #3b2c1a;
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .nav-logo-img {
+    height: 55px !important;
+    width: auto !important;
+    max-height: 60% !important;
+    object-fit: contain;
+    display: block;
+    filter: brightness(1.1);       /* Bikin logonya makin tegas & kinclong */
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-links a {
+    color: #e2d9cc;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: #ffffff;
+  }
+
+  .btn-order {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .main-content {
+    min-height: calc(100vh - 200px);
+    overflow-x: hidden;
+  }
+
+  /* STYLE FOOTER PRESISI SAMA SS ACUAN */
+  .footer {
+    background-color: #3b2c1a; /* Warna cokelat tua gelap khas Pilona */
+    padding: 36px 24px 32px;
+    text-align: center;
+    color: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 6px 0;
+  }
+
+  .footer-tagline {
+    font-size: 0.9rem;
+    color: #ffffff;
+    opacity: 0.9;
+    margin: 0 0 12px 0;
+  }
+
+  .footer-copyright {
+    font-size: 0.8rem;
+    color: #ffffff;
+    opacity: 0.8;
+    margin: 0;
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,198 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+// Data FAQ Pilona Coffee
+const faqList = [
+  {
+    category: "JAM OPERASIONAL",
+    question: "Pilona Coffee buka jam berapa aja?",
+    answer: "Pilona Coffee buka setiap hari! Senin - Minggu mulai pukul 07.00 sampai 22.00 WIB.",
+    icon: "⏰"
+  },
+  {
+    category: "PENGIRIMAN & ORDER",
+    question: "Bisa dipesan lewat aplikasi online apa aja?",
+    answer: "Kamu bisa pesan Pilona Coffee secara praktis lewat GoFood, GrabFood, dan ShopeeFood.",
+    icon: "🛵"
+  },
+  {
+    category: "FASILITAS & VENUE",
+    question: "Apakah tersedia tempat untuk WFC & Wifi?",
+    answer: "Tersedia tempat dine-in yang nyaman dilengkapi stopkontak di setiap sudut dan Wifi kencang.",
+    icon: "💻"
+  },
+  {
+    category: "BEST SELLER",
+    question: "Apa menu signature yang paling recommended?",
+    answer: "Wajib coba Kopi Untukmu 2.0 Bold buat kamu pecinta kopi creamy & bold, atau Yuzu Americano yang super fresh!",
+    icon: "☕"
+  },
+  {
+    category: "METODE PEMBAYARAN",
+    question: "Pembayaran bisa menggunakan apa saja?",
+    answer: "Kami menerima pembayaran Cash (Tunai), serta QRIS (All e-wallet & Mobile Banking).",
+    icon: "💳"
+  },
+  {
+    category: "RESERVASI & CATERING",
+    question: "Apakah Pilona menerima pesanan dalam jumlah besar?",
+    answer: "Bisa banget! Untuk event, catering, atau pemesanan partian besar bisa langsung hubungi WhatsApp admin kami.",
+    icon: "📦"
+  }
+];
+---
+
+<MainLayout title="FAQ - Pilona Coffee">
+  <section class="faq-section">
+    <div class="faq-container">
+      
+      <!-- Judul Header -->
+      <div class="faq-header">
+        <p class="section-subtitle">FREQUENTLY ASKED QUESTIONS</p>
+        <h1 class="section-title">Pertanyaan Sering Diajukan</h1>
+        <p class="section-desc">Punya pertanyaan seputar Pilona Coffee? Temukan jawabannya di sini.</p>
+      </div>
+
+      <!-- Grid Kartu FAQ (Layout 3 Kolom Persis Review) -->
+      <div class="faq-grid">
+        {faqList.map((item) => (
+          <div class="faq-card">
+            <div class="card-badge">
+              <span class="badge-icon">{item.icon}</span>
+              <span class="badge-text">{item.category}</span>
+            </div>
+            
+            <h3 class="faq-question">"{item.question}"</h3>
+            <p class="faq-answer">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .faq-section {
+    /* Background Warm Olive / Khaki Brown persis seperti di gambar acuan */
+    background-color: #6a5a3a;
+    padding: 80px 24px 100px;
+    min-height: calc(100vh - 80px);
+    box-sizing: border-box;
+  }
+
+  .faq-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .faq-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-subtitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #0d0d0d;
+    margin: 0 0 12px 0;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: #eaeaea;
+    margin: 0;
+  }
+
+  /* Grid Layout 3 Kolom Persis Gambar */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  /* Kartu FAQ Putih Lengkung */
+  .faq-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .faq-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Badge Kategori Atas */
+  .card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #f3f0e8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    width: fit-content;
+    margin-bottom: 16px;
+  }
+
+  .badge-icon {
+    font-size: 0.9rem;
+  }
+
+  .badge-text {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #4a3828;
+    letter-spacing: 1px;
+  }
+
+  /* Pertanyaan (Miring/Bold ala Quotes Review) */
+  .faq-question {
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+  }
+
+  /* Jawaban */
+  .faq-answer {
+    font-size: 0.9rem;
+    color: #555555;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .faq-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+    .section-title {
+      font-size: 2.2rem;
+    }
+  }
+</style>

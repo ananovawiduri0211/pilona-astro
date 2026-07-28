@@ -1,0 +1,63 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="About Us - Pilona Coffee">
+  <section id="about" class="about-section">
+    <div class="about-container">
+      
+      <!-- SISI KIRI: Gambar & Badges -->
+      <div class="about-image-group">
+        <!-- Badge Pengalaman -->
+        <div class="experience-badge">
+          <h3>4th+</h3>
+          <p>Years<br />Experience</p>
+        </div>
+
+        <!-- Gambar Utama -->
+        <div class="main-image-wrapper">
+          <img src="/menuutama.png" alt="Pilona Coffee Bottled Series" class="main-img" />
+        </div>
+
+        <!-- Gambar Sekunder Floating -->
+        <div class="floating-image-wrapper">
+          <img src="/tambahan.png" alt="Espresso Shot Pilona" class="floating-img" />
+        </div>
+      </div>
+
+      <!-- SISI KANAN: Teks & Informasi -->
+      <div class="about-content">
+        <span class="about-tag">ABOUT PILONA</span>
+        
+        <h2 class="about-title">
+          Pilona Hadir Untuk <br />
+          <span class="highlight-text">Kualitas Terbaik</span>
+        </h2>
+
+        <p class="about-description">
+          Pilona Coffee hadir sebagai tempat menikmati kopi berkualitas dengan suasana yang nyaman dan modern. Setiap cangkir kami dibuat dengan penuh passion untuk menemani setiap momen harimu.
+        </p>
+
+        <!-- Checklist Fitur -->
+        <ul class="about-checklist">
+          <li>
+            <span class="check-icon">&#10004;</span>
+            <span>80% Bahan Alami & Segar</span>
+          </li>
+          <li>
+            <span class="check-icon">&#10004;</span>
+            <span>Kopi Berkualitas Premium</span>
+          </li>
+          <li>
+            <span class="check-icon">&#10004;</span>
+            <span>Dijamin Bikin Candu</span>
+          </li>
+        </ul>
+
+        <!-- Tombol Explore Menu -->
+        <a href="/produk" class="btn-explore">Explore Menu</a>
+      </div>
+
+    </div>
+  </section>
+</MainLayout>

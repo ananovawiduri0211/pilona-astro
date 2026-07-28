@@ -1,0 +1,246 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+// ⚠️ GANTI NOMOR DI BAWAH INI DENGAN NOMOR HP PILONA ASLI (diawali 62)
+const phoneNumber = "6285182169268"; 
+
+// Format URL resmi universal dari WhatsApp
+const waBaseUrl = `https://wa.me/${6285182169268}`;
+
+const menuItems = [
+  {
+    name: "Kopi Untukmu 2.0 Bold",
+    desc: "Bold and Creamy",
+    price: "Rp 23.000",
+    image: "/bold.png",
+    badge: "Best Seller",
+    link: `${waBaseUrl}?text=Halo%20Pilona%20Coffee,%20saya%20mau%20pesan%20Kopi%20Untukmu%202.0%20Bold%20dongg`
+  },
+  {
+    name: "Yuzu Americano",
+    desc: "Strong and Fresh",
+    price: "Rp 30.000",
+    image: "/yzamericano.png",
+    badge: "New",
+    link: `${waBaseUrl}?text=Halo%20Pilona%20Coffee,%20saya%20mau%20pesan%20Yuzu%20Americano%20dongg`
+  },
+  {
+    name: "Kopi Untukmu 3.0 Magic",
+    desc: "Extra Strong and Creamy",
+    price: "Rp 30.000",
+    image: "/magic.png",
+    badge: null,
+    link: `${waBaseUrl}?text=Halo%20Pilona%20Coffee,%20saya%20mau%20pesan%20Kopi%20Untukmu%203.0%20Magic%20dongg`
+  },
+  {
+    name: "Matchalatte",
+    desc: "Fresh and Creamy",
+    price: "Rp 27.000",
+    image: "/matcha.png",
+    badge: null,
+    link: `${waBaseUrl}?text=Halo%20Pilona%20Coffee,%20saya%20mau%20pesan%20Matchalatte%20dongg`
+  },
+  {
+    name: "Chocolatte",
+    desc: "Rich and Creamy",
+    price: "Rp 27.000",
+    image: "/coklat.png",
+    badge: null,
+    link: `${waBaseUrl}?text=Halo%20Pilona%20Coffee,%20saya%20mau%20pesan%20Chocolatte%20dongg`
+  },
+  {
+    name: "Tarolatte",
+    desc: "Smooth and Creamy",
+    price: "Rp 27.000",
+    image: "/taro.png",
+    badge: null,
+    link: `${waBaseUrl}?text=Halo%20Pilona%20Coffee,%20saya%20mau%20pesan%20Tarolatte%20dongg`
+  }
+];
+---
+<MainLayout title="Menu Highlight - Pilona Coffee">
+  <section class="menu-section">
+    <div class="menu-header">
+      <p class="section-subtitle">MENU HIGHLIGHT</p>
+      <h2 class="section-title">Our Best Menu</h2>
+    </div>
+
+    <div class="menu-grid">
+      {menuItems.map((item) => (
+        <div class="menu-card">
+          <!-- Gambar + Badge -->
+          <div class="card-image-wrapper">
+            {item.badge && <span class="badge">{item.badge}</span>}
+            <img src={item.image} alt={item.name} class="product-img" />
+          </div>
+
+          <!-- Informasi Produk -->
+          <div class="card-body">
+            <h3 class="product-title">{item.name}</h3>
+            <p class="product-desc">{item.desc}</p>
+            
+            <div class="card-footer">
+              <span class="product-price">{item.price}</span>
+              <a href={item.link} target="_blank" rel="noopener noreferrer" class="btn-card-order">
+                Order
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .menu-section {
+    background-color: #ffffff;
+    padding: 60px 24px 80px;
+    max-width: 1250px;
+    margin: 0 auto;
+  }
+
+  .menu-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-subtitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #4a3828;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  /* Grid Layout */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+  }
+
+  /* Card Container */
+  .menu-card {
+    background-color: #f7f6f9;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Wrapper Gambar */
+  .card-image-wrapper {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 16px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .product-img {
+    max-height: 170px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Badge (Best Seller / New) */
+  .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #5c3e21;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    z-index: 2;
+  }
+
+  /* Teks Info */
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .product-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 6px 0;
+  }
+
+  .product-desc {
+    font-size: 0.85rem;
+    color: #71717a;
+    margin: 0 0 24px 0;
+  }
+
+  /* Bottom Harga & Tombol */
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+
+  .product-price {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .btn-card-order {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+  }
+
+  .btn-card-order:hover {
+    opacity: 0.85;
+  }
+
+  /* Responsive Mobile */
+  @media (max-width: 768px) {
+    .menu-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .section-title {
+      font-size: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .menu-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

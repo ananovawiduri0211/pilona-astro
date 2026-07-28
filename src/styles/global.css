@@ -1,0 +1,360 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #e5dec9; /* Warna krem sesuai gambar acuan */
+  color: #3b2b20;
+}
+
+/* NAVBAR */
+.navbar {
+  background-color: #3b2c1a; /* Warna cokelat tua khas navbar */
+  padding: 16px 40px;
+}
+
+.nav-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-img {
+  height: 35px;              /* Atur tinggi logo */
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: #e2d9cc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #3b2c1a;
+}
+
+.btn-order {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 10px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: opacity 0.2s;
+}
+
+.btn-order:hover {
+  opacity: 0.85;
+}
+
+/* HERO SECTION */
+.hero {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  padding: 40px 60px;
+}
+
+.hero-container {
+  max-width: 1250px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 580px;
+}
+
+.hero-subtitle {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #8c5d3b;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.8rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #3b2219;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: #5c4d43;
+  margin-bottom: 40px;
+}
+
+.btn-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 30px;
+  border: 1.5px solid #3b2219;
+  border-radius: 40px;
+  color: #3b2219;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.btn-read-more:hover {
+  background-color: #3b2219;
+  color: #e5dec9;
+}
+
+/* CIRCLE LOGO SECTION */
+.hero-circle-wrapper {
+  flex-shrink: 0;
+}
+
+.hero-circle {
+  width: 480px;
+  height: 480px;
+  background-color: #8c6a43; /* Warna lingkaran cokelat */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.hero-circle-img {
+  width: 80%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-circle {
+    width: 320px;
+    height: 320px;
+  }
+  .hero-title {
+    font-size: 2.8rem;
+  }
+  .nav-links {
+    display: none; /* Kamu bisa tambah burger menu nanti kalau mau */
+  }
+}
+/* SECTION ABOUT PILONA */
+.about-section {
+  background-color: #3c2c1c; /* Background cokelat tua */
+  padding: 80px 40px;
+  color: #ffffff;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* SISI KIRI: STYLING GAMBAR */
+.about-image-group {
+  position: relative;
+  flex: 1;
+  max-width: 500px;
+}
+
+.main-image-wrapper {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.main-img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Badge 4th+ Experience */
+.experience-badge {
+  position: absolute;
+  top: 20px;
+  left: -20px;
+  background-color: #23180f;
+  padding: 16px 20px;
+  border-radius: 16px;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.experience-badge h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.experience-badge p {
+  font-size: 0.75rem;
+  color: #d1c4b2;
+  line-height: 1.2;
+}
+
+/* Gambar Kecil Espresso (Bawah Kanan) */
+.floating-image-wrapper {
+  position: absolute;
+  bottom: -30px;
+  right: -20px;
+  width: 180px;
+  height: 180px;
+  border: 12px solid #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  background-color: #fff;
+  z-index: 2;
+}
+
+.floating-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* SISI KANAN: STYLING TEKS */
+.about-content {
+  flex: 1;
+  max-width: 550px;
+}
+
+.about-tag {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #a89178;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.about-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.highlight-text {
+  color: #a17350; /* Warna cokelat muda/keemasan */
+}
+
+.about-description {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #d8cebe;
+  margin-bottom: 28px;
+}
+
+/* Checklist */
+.about-checklist {
+  list-style: none;
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.check-icon {
+  width: 28px;
+  height: 28px;
+  background-color: #523e2b;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* Tombol Explore Menu Outline */
+.btn-explore {
+  display: inline-block;
+  padding: 12px 32px;
+  border: 1.5px solid #6b5139;
+  border-radius: 30px;
+  color: #a17350;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.btn-explore:hover {
+  background-color: #a17350;
+  color: #ffffff;
+  border-color: #a17350;
+}
+
+/* RESPONSIVE DESAIN MOBILE */
+@media (max-width: 992px) {
+  .about-container {
+    flex-direction: column;
+    gap: 50px;
+  }
+  .about-image-group {
+    max-width: 100%;
+  }
+  .floating-image-wrapper {
+    right: 10px;
+    bottom: -20px;
+    width: 140px;
+    height: 140px;
+  }
+}

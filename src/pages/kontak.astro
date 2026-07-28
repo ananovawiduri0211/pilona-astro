@@ -1,0 +1,223 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Contact - Pilona Coffee">
+  <section class="contact-section">
+    <div class="contact-container">
+      
+      <!-- Subtitle & Title -->
+      <div class="contact-header">
+        <p class="section-subtitle">VISIT US</p>
+        <h1 class="section-title">Pilona Citra Raya</h1>
+      </div>
+
+      <div class="contact-grid">
+        
+        <!-- Info Kontak Kiri (2 Kolom) -->
+        <div class="info-list">
+          <!-- WhatsApp -->
+          <div class="info-item">
+            <span class="info-icon">📞</span>
+            <div class="info-text">
+              <h3>WhatsApp</h3>
+              <p><a href="https://wa.me/6285182169268" target="_blank">+62 851-8216-9268</a></p>
+            </div>
+          </div>
+
+          <!-- Instagram -->
+          <div class="info-item">
+            <span class="info-icon">📷</span>
+            <div class="info-text">
+              <h3>Instagram</h3>
+              <p><a href="https://instagram.com/pilonacoffee.citraraya" target="_blank">@pilonacoffee.citraraya</a></p>
+            </div>
+          </div>
+
+          <!-- Alamat -->
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div class="info-text">
+              <h3>Alamat</h3>
+              <p>Ruko Grand Boulevard, Blok E01/230, Citra Raya</p>
+            </div>
+          </div>
+
+          <!-- Jam Buka -->
+          <div class="info-item">
+            <span class="info-icon">⏰</span>
+            <div class="info-text">
+              <h3>Jam Buka</h3>
+              <p>Setiap hari: 07.00-22.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box Maps Kanan -->
+        <div class="maps-box">
+          <h2>Lokasi Kami</h2>
+          <p>Temukan kami di Google Maps untuk rute tercepat.</p>
+          <a 
+            href="https://maps.app.goo.gl/WwT1YtYhztJBkgJT9" 
+            target="_blank" 
+            class="btn-maps"
+          >
+            Buka Maps
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .contact-section {
+    background-color: #0a0a0a; /* Serba Hitam Gelap */
+    color: #ffffff;
+    padding: 80px 24px 100px;
+    min-height: calc(100vh - 200px);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+  }
+
+  .contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .contact-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-subtitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #a39582;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  /* Grid Layout Kiri & Kanan */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  /* Sub Grid untuk 4 Info */
+  .info-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .info-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .info-text h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 6px 0;
+  }
+
+  .info-text p {
+    font-size: 0.9rem;
+    color: #cccccc;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .info-text a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .info-text a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  /* Kartu Dark Maps di Kanan */
+  .maps-box {
+    background-color: #121212;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 48px 36px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .maps-box h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+  }
+
+  .maps-box p {
+    font-size: 0.9rem;
+    color: #999999;
+    margin: 0 0 28px 0;
+    line-height: 1.5;
+  }
+
+  .btn-maps {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 1.5px solid #6a5a3a;
+    border-radius: 30px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .btn-maps:hover {
+    background-color: #6a5a3a;
+    color: #ffffff;
+  }
+
+  /* Responsive Mobile */
+  @media (max-width: 850px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    
+    .info-list {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+    }
+  }
+</style>
