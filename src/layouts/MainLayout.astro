@@ -159,3 +159,45 @@ const { title = "Pilona Coffee" } = Astro.props;
     line-height: 1.5;
   }
 </style>
+/* --- MEDIA QUERY UNTUK MOBILE (MAKSIMAL 768px) --- */
+@media screen and (max-width: 768px) {
+  /* 1. Header & Navbar */
+  .navbar {
+    padding: 10px 0; /* Padding header di mobile dikecilin */
+    position: static; /* Sifat lengket dihilangkan biar gak nutup konten lain */
+  }
+
+  .nav-container {
+    flex-wrap: wrap; /* Izinkan elemen di dalam container membungkus ke baris baru */
+    justify-content: center; /* Posisi tengah */
+    gap: 12px; /* Jarak antar elemen di mobile */
+    padding: 0 16px;
+  }
+
+  /* 2. Sembunyikan Logo (Biar Muat di Mobile) */
+  .logo-link {
+    display: none !important; /* Logo dihilangkan di mobile biar gak tumpang tindih */
+  }
+
+  /* 3. Link Menu */
+  .nav-links {
+    flex-direction: row; /* Menu tetap berbaris kesamping di mobile */
+    flex-wrap: wrap; /* Izinkan menu patah ke baris baru jika gak muat */
+    justify-content: center; /* Posisikan menu di tengah */
+    gap: 16px; /* Jarak antar menu di mobile */
+    margin-top: 5px;
+    width: 100%; /* Lebar penuh biar bisa patah baris */
+  }
+
+  .nav-links a {
+    font-size: 0.85rem; /* Ukuran font menu dikecilin di mobile biar muat */
+    margin: 0;
+  }
+
+  /* 4. Tombol Order */
+  .btn-order {
+    padding: 8px 18px; /* Ukuran tombol dikecilin di mobile */
+    font-size: 0.8rem; /* Font tombol dikecilin */
+    order: 2; /* Posisikan tombol order setelah menu (jika perlu patah baris) */
+  }
+}
